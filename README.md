@@ -76,7 +76,7 @@ Open http://localhost:3000.
 No keys needed. Tests replace the AI provider and the web with stand-ins.
 
 ```bash
-cd backend && .venv/bin/ruff check . && .venv/bin/pytest -q
+cd backend && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest -q
 ```
 
 ```bash

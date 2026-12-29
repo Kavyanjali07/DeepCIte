@@ -136,8 +136,7 @@ WRITE = (
     "id. Mark up to 2 claims that directly answer the question with key true, and all others key false. "
     "Do not add facts that the evidence does not state. Group claims under 2 to 4 short headings. "
     "If the evidence does not answer the question, return no claims. Reply as "
-    '{"title": "...", "claims": [{"heading": "...", "text": "...", "evidence": "E1", "key": true}]}. '
-    + UNTRUSTED
+    '{"title": "...", "claims": [{"heading": "...", "text": "...", "evidence": "E1", "key": true}]}. ' + UNTRUSTED
 )
 VERIFY = (
     "You are a strict fact checker. Judge only whether the quote states the claim. Do not use outside "
