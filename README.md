@@ -33,7 +33,7 @@ The score is supported claims divided by all claims. "Supported" means the sourc
 
 ## Run it
 
-You need Python 3.13 and Node.js 20.9 or newer. Without keys, the site still shows the sample report.
+You need Python 3.13 and Node.js 20.19 or newer. Without keys, the site still shows the sample report.
 
 Backend:
 
