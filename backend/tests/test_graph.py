@@ -211,3 +211,27 @@ def test_score_never_rounds_up():
 
     assert score([claim("supported")] * 199 + [claim("partial")]).percent == 99
     assert score([]).percent is None
+
+
+async def test_writer_marks_at_most_two_key_points():
+    write = {
+        "title": "The bridge",
+        "claims": [
+            {"heading": "History", "text": "It opened in 1937.", "evidence": "E1", "key": True},
+            {"heading": "Size", "text": "The span is 1,280 m.", "evidence": "E2", "key": True},
+            {"heading": "Paint", "text": "Towers are orange.", "evidence": "E3", "key": True},
+            {"heading": "Paint", "text": "No key given.", "evidence": "E3"},
+        ],
+    }
+    llm = FakeLLM(
+        plan=PLAN,
+        extract=quotes(("S1", Q1), ("S2", Q2), ("S1", Q3)),
+        write=write,
+        verify=verdicts(C1="supported", C2="partial", C3="supported", C4="supported"),
+    )
+    r, _ = research(llm)
+    report = await r.run("Tell me about the bridge")
+    # The key mark is passed on as it is. The screen decides what goes in the short answer.
+    assert [c.key for c in report.claims] == [True, True, False, False]
+    assert [c.status for c in report.claims] == ["supported", "partial", "supported", "supported"]
+    assert "short_answer" not in report.model_dump()
