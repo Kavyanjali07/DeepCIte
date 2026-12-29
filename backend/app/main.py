@@ -20,7 +20,7 @@ from .search import Search
 VERSION = "1.0.0"
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
-log = logging.getLogger("quotebound")
+log = logging.getLogger("deepcite")
 
 
 def sse(event: str, data: Any) -> str:
@@ -115,7 +115,7 @@ def create_app(settings: Settings | None = None, make_research: Callable[[], Res
             if client:
                 await client.aclose()
 
-    app = FastAPI(title="Quotebound", version=VERSION, lifespan=lifespan)
+    app = FastAPI(title="DeepCite", version=VERSION, lifespan=lifespan)
     app.state.gate = RunGate(settings.max_active_runs, settings.max_waiting_runs)
     app.state.quota = RunQuota(settings.runs_per_ip_per_hour, settings.runs_per_day)
     app.add_middleware(

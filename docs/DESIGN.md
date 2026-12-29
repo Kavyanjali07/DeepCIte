@@ -3,7 +3,7 @@
 ## The problem
 
 AI research tools write confident reports. Readers cannot tell which sentences a source really backs.
-Quotebound makes each claim carry its own proof, and shows the claims that have none.
+DeepCite makes each claim carry its own proof, and shows the claims that have none.
 
 ## Decisions
 

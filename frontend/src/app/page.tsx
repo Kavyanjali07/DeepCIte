@@ -4,7 +4,7 @@ export default function Page() {
   return (
     <>
       <header className="masthead">
-        <p className="brand">Quotebound</p>
+        <p className="brand">DeepCite</p>
       </header>
       <main>
         <Desk />

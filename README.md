@@ -1,8 +1,8 @@
-# Quotebound
+# DeepCite
 
 Ask a question. Get a report where every claim is tied to an exact quote from its source, and claims without proof are marked.
 
-![Sample report in Quotebound](docs/screenshot.png)
+![Sample report in DeepCite](docs/screenshot.png)
 
 *The screenshot shows the built-in sample. It was written by hand, with real quotes, to show the format.*
 
