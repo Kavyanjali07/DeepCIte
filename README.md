@@ -1,8 +1,6 @@
-# DeepCite
+# DeepCite · [Live demo](https://deepcite-eight.vercel.app)
 
 Ask a question. Get a report where every claim is tied to an exact quote from its source, and claims without proof are marked.
-
-**[Try the live demo](https://deepcite-eight.vercel.app)**. It shows an example report, written by hand with real quotes.
 
 ![Sample report in DeepCite](docs/screenshot.png)
 
