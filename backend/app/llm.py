@@ -11,7 +11,7 @@ from pydantic import BaseModel, ValidationError
 
 from .config import Settings
 
-log = logging.getLogger("quotebound.llm")
+log = logging.getLogger("deepcite.llm")
 
 
 class LLMError(Exception):

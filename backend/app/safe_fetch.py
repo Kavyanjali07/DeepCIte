@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup
 MAX_BYTES = 2 * 1024 * 1024
 MAX_REDIRECTS = 3
 ALLOWED_TYPES = {"text/html", "text/plain"}
-USER_AGENT = "Mozilla/5.0 (compatible; Quotebound/1.0)"
+USER_AGENT = "Mozilla/5.0 (compatible; DeepCite/1.0)"
 
 Resolver = Callable[[str, int], Awaitable[list[str]]]
 

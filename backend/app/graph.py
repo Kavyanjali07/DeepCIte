@@ -24,7 +24,7 @@ from .safe_fetch import FetchError, Page, fetch_page
 from .schemas import Claim, Report, Score
 from .search import Search, SearchError
 
-log = logging.getLogger("quotebound.graph")
+log = logging.getLogger("deepcite.graph")
 
 SOURCES_PER_PASS = 3
 CHARS_PER_SOURCE = 3000
