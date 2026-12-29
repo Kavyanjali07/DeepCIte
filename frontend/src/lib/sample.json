@@ -1,0 +1,74 @@
+{
+  "question": "Can Python run without its global lock?",
+  "title": "Python without the global lock",
+  "claims": [
+    {
+      "text": "The lock stops several threads from running Python code at the same moment.",
+      "heading": "What the lock does",
+      "status": "supported",
+      "reason": "The quote states this directly.",
+      "quote": "prevents multiple threads from executing Python code at the same time",
+      "source_url": "https://peps.python.org/pep-0703/",
+      "source_title": "PEP 703 – Making the Global Interpreter Lock Optional in CPython",
+      "snippet_only": false
+    },
+    {
+      "text": "PEP 703 proposed a build of Python that runs without the lock and is still thread-safe.",
+      "heading": "What the lock does",
+      "status": "supported",
+      "reason": "The quote names both parts of the claim.",
+      "quote": "run Python code without the global interpreter lock and with the necessary changes needed to make the interpreter thread-safe",
+      "source_url": "https://peps.python.org/pep-0703/",
+      "source_title": "PEP 703 – Making the Global Interpreter Lock Optional in CPython",
+      "snippet_only": false
+    },
+    {
+      "text": "PEP 779 proposed a 15% slowdown as the hard limit for official support.",
+      "heading": "What it costs",
+      "status": "supported",
+      "reason": "The quote gives the same number and calls it a hard target.",
+      "quote": "for phase II (not the default flip), we propose 15% as a hard performance target",
+      "source_url": "https://peps.python.org/pep-0779/",
+      "source_title": "PEP 779 – Criteria for supported status for free-threaded Python",
+      "snippet_only": false
+    },
+    {
+      "text": "Every program uses 15 to 20% more memory without the lock.",
+      "heading": "What it costs",
+      "status": "partial",
+      "reason": "The quote gives a benchmark average, not a figure for every program.",
+      "quote": "free-threaded Python currently sees about 15-20% higher memory use (geometric mean, as measured by pyperformance)",
+      "source_url": "https://peps.python.org/pep-0779/",
+      "source_title": "PEP 779 – Criteria for supported status for free-threaded Python",
+      "snippet_only": false
+    },
+    {
+      "text": "Most popular Python packages already work without the lock.",
+      "heading": "What comes next",
+      "status": "unverified",
+      "reason": "No quote in the sources states this.",
+      "quote": null,
+      "source_url": null,
+      "source_title": null,
+      "snippet_only": false
+    }
+  ],
+  "score": {
+    "supported": 3,
+    "partial": 1,
+    "unverified": 1,
+    "total": 5,
+    "percent": 60
+  },
+  "sources": [
+    {
+      "url": "https://peps.python.org/pep-0703/",
+      "title": "PEP 703 – Making the Global Interpreter Lock Optional in CPython"
+    },
+    {
+      "url": "https://peps.python.org/pep-0779/",
+      "title": "PEP 779 – Criteria for supported status for free-threaded Python"
+    }
+  ],
+  "notes": []
+}

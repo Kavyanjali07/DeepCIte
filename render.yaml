@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: quotebound-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13"
+      - key: LLM_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      # Your Vercel address, for example https://quotebound.vercel.app
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Set by Cloudflare, which sits in front of Render.
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
