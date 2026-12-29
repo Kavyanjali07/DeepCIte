@@ -15,9 +15,9 @@ services:
         sync: false
       - key: TAVILY_API_KEY
         sync: false
-      # Your Vercel website address, for example https://deepcite.vercel.app
+      # The website that may call this API.
       - key: ALLOWED_ORIGINS
-        sync: false
+        value: https://deepcite-eight.vercel.app
       # Set by Cloudflare, which sits in front of Render.
       - key: CLIENT_IP_HEADER
         value: CF-Connecting-IP

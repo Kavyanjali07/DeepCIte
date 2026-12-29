@@ -94,7 +94,7 @@ cd frontend && npm run lint && npm run typecheck && npm test && npm run build
 **Add live research on Render later.**
 
 1. On [Render](https://render.com), choose **New**, then **Blueprint**, and select this repo (Render reads `render.yaml` for `deepcite-api`).
-2. Enter `LLM_API_KEY` and `TAVILY_API_KEY`, and set `ALLOWED_ORIGINS` to your Vercel website address (no trailing slash).
+2. Enter `LLM_API_KEY` and `TAVILY_API_KEY`. If you use your own copy, change `ALLOWED_ORIGINS` in `render.yaml` to your website address.
 3. On Vercel, add `NEXT_PUBLIC_API_BASE_URL` set to your Render `deepcite-api` address, and redeploy.
 4. Open `/health` on the Render address, then ask one question on your Vercel site.
 
