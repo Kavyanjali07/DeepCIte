@@ -15,33 +15,9 @@ services:
         sync: false
       - key: TAVILY_API_KEY
         sync: false
-      # The website's address, for example https://deepcite.onrender.com
+      # Your Vercel website address, for example https://deepcite.vercel.app
       - key: ALLOWED_ORIGINS
         sync: false
       # Set by Cloudflare, which sits in front of Render.
       - key: CLIENT_IP_HEADER
         value: CF-Connecting-IP
-
-  - type: web
-    name: deepcite
-    runtime: static
-    # Paths start at the repo root, because no rootDir is set.
-    buildCommand: cd frontend && npm ci && npm run build
-    staticPublishPath: frontend/out
-    autoDeployTrigger: checksPass
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: X-Frame-Options
-        value: DENY
-      - path: /*
-        name: Referrer-Policy
-        value: strict-origin-when-cross-origin
-    envVars:
-      - key: NODE_VERSION
-        value: "22"
-      # The deepcite-api address. Leave empty to show only the sample report.
-      - key: NEXT_PUBLIC_API_BASE_URL
-        sync: false

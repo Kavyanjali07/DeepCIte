@@ -10,7 +10,8 @@
       "quote": "prevents multiple threads from executing Python code at the same time",
       "source_url": "https://peps.python.org/pep-0703/",
       "source_title": "PEP 703 – Making the Global Interpreter Lock Optional in CPython",
-      "snippet_only": false
+      "snippet_only": false,
+      "key": true
     },
     {
       "text": "PEP 703 proposed a build of Python that runs without the lock and is still thread-safe.",
@@ -20,7 +21,8 @@
       "quote": "run Python code without the global interpreter lock and with the necessary changes needed to make the interpreter thread-safe",
       "source_url": "https://peps.python.org/pep-0703/",
       "source_title": "PEP 703 – Making the Global Interpreter Lock Optional in CPython",
-      "snippet_only": false
+      "snippet_only": false,
+      "key": true
     },
     {
       "text": "PEP 779 proposed a 15% slowdown as the hard limit for official support.",
@@ -30,7 +32,8 @@
       "quote": "for phase II (not the default flip), we propose 15% as a hard performance target",
       "source_url": "https://peps.python.org/pep-0779/",
       "source_title": "PEP 779 – Criteria for supported status for free-threaded Python",
-      "snippet_only": false
+      "snippet_only": false,
+      "key": false
     },
     {
       "text": "Every program uses 15 to 20% more memory without the lock.",
@@ -40,7 +43,8 @@
       "quote": "free-threaded Python currently sees about 15-20% higher memory use (geometric mean, as measured by pyperformance)",
       "source_url": "https://peps.python.org/pep-0779/",
       "source_title": "PEP 779 – Criteria for supported status for free-threaded Python",
-      "snippet_only": false
+      "snippet_only": false,
+      "key": false
     },
     {
       "text": "Most popular Python packages already work without the lock.",
@@ -50,7 +54,8 @@
       "quote": null,
       "source_url": null,
       "source_title": null,
-      "snippet_only": false
+      "snippet_only": false,
+      "key": false
     }
   ],
   "score": {

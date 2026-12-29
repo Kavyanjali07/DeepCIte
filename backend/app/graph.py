@@ -54,6 +54,7 @@ class ClaimOut(BaseModel):
     heading: str
     text: str
     evidence: str
+    key: bool = False
 
 
 class WriteOut(BaseModel):
@@ -96,6 +97,7 @@ class Draft:
     heading: str
     text: str
     evidence: Evidence | None
+    key: bool = False
     verdict: str = "unsupported"
     reason: str = "No matching quote was found."
 
@@ -131,9 +133,10 @@ EXTRACT = (
 WRITE = (
     "You write research findings from evidence only. Write 4 to 10 short claims that answer the "
     "question, each one sentence stating one fact, in your own words, and each backed by one evidence "
-    "id. Do not add facts that the evidence does not state. Group claims under 2 to 4 short headings. "
+    "id. Mark up to 2 claims that directly answer the question with key true, and all others key false. "
+    "Do not add facts that the evidence does not state. Group claims under 2 to 4 short headings. "
     "If the evidence does not answer the question, return no claims. Reply as "
-    '{"title": "...", "claims": [{"heading": "...", "text": "...", "evidence": "E1"}]}. ' + UNTRUSTED
+    '{"title": "...", "claims": [{"heading": "...", "text": "...", "evidence": "E1", "key": true}]}. ' + UNTRUSTED
 )
 VERIFY = (
     "You are a strict fact checker. Judge only whether the quote states the claim. Do not use outside "
@@ -292,10 +295,13 @@ class Research:
             WriteOut, 1800,
         )  # fmt: skip
         by_id = {e.id: e for e in state["evidence"]}
-        drafts = [
-            Draft(f"C{n}", c.heading.strip(), c.text.strip(), by_id.get(c.evidence))
-            for n, c in enumerate([c for c in out.claims if c.text.strip()][:MAX_CLAIMS], 1)
-        ]
+        drafts: list[Draft] = []
+        keys_used = 0
+        for n, c in enumerate([c for c in out.claims if c.text.strip()][:MAX_CLAIMS], 1):
+            is_key = bool(c.key) and keys_used < 2
+            if is_key:
+                keys_used += 1
+            drafts.append(Draft(f"C{n}", c.heading.strip(), c.text.strip(), by_id.get(c.evidence), key=is_key))
         return {"title": out.title.strip() or state["question"], "drafts": drafts}
 
     async def verify(self, state: State) -> State:
@@ -358,6 +364,7 @@ class Research:
                 source_url=d.evidence.source.url if d.evidence else None,
                 source_title=d.evidence.source.title if d.evidence else None,
                 snippet_only=d.evidence.source.snippet_only if d.evidence else False,
+                key=d.key,
             )
             for d in state["drafts"]
         ]

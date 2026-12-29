@@ -14,15 +14,16 @@ flowchart LR
     D --> E[Write claims] --> F{Check claims}
     F -->|supported| G[Report]
     F -->|no support, once only| B
-    F -->|still no support| H[Marked unverified] --> G
+    F -->|still no support| H[No proof found] --> G
 ```
 
 1. A model suggests quotes. **Plain code checks that each quote appears word for word in the page.** Invented quotes are thrown out.
 2. A second model writes claims from the surviving quotes only.
 3. A strict check decides whether each quote really states its claim.
-4. Claims with no support get one more search. If that fails, they stay in the report, marked "Unverified".
+4. Claims with no support get one more search. If that fails, they stay in the report, marked "No proof found".
+5. The writer may mark up to 2 key points. Only key points with "Proof found" appear in the short answer. If none qualify, the page says so instead of guessing.
 
-The score is supported claims divided by all claims. "Supported" means the source says it, not that it is true.
+The report shows how many points have proof, for example "3 of 5 points have proof". Partly proven points do not count. Proof means the source says it, not that it is true.
 
 ## Tech
 
@@ -75,7 +76,7 @@ Open http://localhost:3000.
 No keys needed. Tests replace the AI provider and the web with stand-ins.
 
 ```bash
-cd backend && .venv/bin/ruff check . && .venv/bin/pytest -q
+cd backend && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/pytest -q
 ```
 
 ```bash
@@ -84,24 +85,18 @@ cd frontend && npm run lint && npm run typecheck && npm test && npm run build
 
 ## Deploy it
 
-Both parts run on [Render](https://render.com).
+**Website on Vercel (no keys needed).** It runs in demo mode with the hand-written example report.
 
-**Website only.** It shows the sample report and needs no keys. Choose New, then Static Site, select this repo and set:
+1. Go to [Vercel](https://vercel.com/new) and import this repo.
+2. Set **Root Directory** to `frontend`.
+3. Leave Environment Variables empty and click **Deploy**.
 
-| Setting | Value |
-|---|---|
-| Root Directory | leave empty |
-| Build Command | `cd frontend && npm ci && npm run build` |
-| Publish Directory | `frontend/out` |
-| Environment variable | `NODE_VERSION` = `22` |
+**Add live research on Render later.**
 
-**Add live research later.**
-
-1. Choose New, then Web Service, and select this repo. Use the `deepcite-api` settings in `render.yaml`. Enter `LLM_API_KEY` and `TAVILY_API_KEY`, and set `ALLOWED_ORIGINS` to the website address.
-2. On the website, set `NEXT_PUBLIC_API_BASE_URL` to the `deepcite-api` address and deploy it again.
-3. Open `/health` on the `deepcite-api` address, then ask one question on the website.
-
-To create both at once, choose New, then Blueprint. Render reads `render.yaml`.
+1. On [Render](https://render.com), choose **New**, then **Blueprint**, and select this repo (Render reads `render.yaml` for `deepcite-api`).
+2. Enter `LLM_API_KEY` and `TAVILY_API_KEY`, and set `ALLOWED_ORIGINS` to your Vercel website address (no trailing slash).
+3. On Vercel, add `NEXT_PUBLIC_API_BASE_URL` set to your Render `deepcite-api` address, and redeploy.
+4. Open `/health` on the Render address, then ask one question on your Vercel site.
 
 ## Security
 

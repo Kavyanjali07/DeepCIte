@@ -9,6 +9,7 @@ export interface Claim {
   source_url: string | null;
   source_title: string | null;
   snippet_only: boolean;
+  key?: boolean;
 }
 
 export interface Report {

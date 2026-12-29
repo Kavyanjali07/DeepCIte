@@ -18,6 +18,7 @@ class Claim(BaseModel):
     source_url: str | None = None
     source_title: str | None = None
     snippet_only: bool = False
+    key: bool = False
 
 
 class Score(BaseModel):
