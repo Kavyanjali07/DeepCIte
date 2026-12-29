@@ -84,10 +84,24 @@ cd frontend && npm run lint && npm run typecheck && npm test && npm run build
 
 ## Deploy it
 
-1. **Render:** choose New, then Blueprint, and select this repo. Enter `LLM_API_KEY` and `TAVILY_API_KEY`. For `ALLOWED_ORIGINS`, use `http://localhost:3000` for now. Copy the service address.
-2. **Vercel:** import this repo. Set Root Directory to `frontend`. Set `NEXT_PUBLIC_API_BASE_URL` to the Render address. Deploy.
-3. **Render again:** set `ALLOWED_ORIGINS` to your Vercel address.
-4. Open `/health` on the Render address, then ask one question on the site.
+Both parts run on [Render](https://render.com).
+
+**Website only.** It shows the sample report and needs no keys. Choose New, then Static Site, select this repo and set:
+
+| Setting | Value |
+|---|---|
+| Root Directory | leave empty |
+| Build Command | `cd frontend && npm ci && npm run build` |
+| Publish Directory | `frontend/out` |
+| Environment variable | `NODE_VERSION` = `22` |
+
+**Add live research later.**
+
+1. Choose New, then Web Service, and select this repo. Use the `deepcite-api` settings in `render.yaml`. Enter `LLM_API_KEY` and `TAVILY_API_KEY`, and set `ALLOWED_ORIGINS` to the website address.
+2. On the website, set `NEXT_PUBLIC_API_BASE_URL` to the `deepcite-api` address and deploy it again.
+3. Open `/health` on the `deepcite-api` address, then ask one question on the website.
+
+To create both at once, choose New, then Blueprint. Render reads `render.yaml`.
 
 ## Security
 
